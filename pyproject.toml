@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["anchor_norm"]
+
+[project]
+name = "anchor-norm"
+version = "0.1.0"
+description = "Code for \"Price, Don't Erase: An Amplitude Budget That Generalizes Per-Token Normalization\" (AAAI-27): AnchorNorm and its amplitude budget against RMSNorm in GPT models."
+readme = "README.md"
+authors = [
+    { name = "Meiying Xue", email = "my.xue@siat.ac.cn" },
+    { name = "Bing Zhou", email = "bzhou@cellopus.com" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+dependencies = [
+    "jinja2>=3.1.6",
+    "matplotlib>=3.11.0",
+    "numpy>=2.2.6",
+    "pyarrow>=23.0.1",
+    "pyyaml>=6.0",
+    "rustbpe>=0.1.0",
+    "tiktoken>=0.12.0",
+    "torch>=2.12",
+    "wandb>=0.25.1",
+]
+
+[project.urls]
+Repository = "https://github.com/cellopus/anchor-norm"
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.optional-dependencies]
+# The survey of public models (scripts/wild_*.py): forward-pass probes over Hugging Face
+# checkpoints already downloaded to local disk (ANCHOR_NORM_HF_DIR).
+wild = [
+    "transformers>=4.57.0",
+    "safetensors>=0.4.5",
+]
+
+[tool.pytest.ini_options]
+# `tests/` holds invariant checks that need no data; the int8-kernel and bit-exact decay checks need
+# CUDA and skip without it. Run `uv run pytest` (after `uv sync`), or one file on its own, e.g.
+# `uv run python -m tests.test_pre_norm_variants`.
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

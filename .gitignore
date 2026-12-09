@@ -1,0 +1,13 @@
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+wandb/
+
+# Outputs the scripts write inside the repo: the survey results (scripts/wild_*.py)
+# and the regenerated figures and tables (scripts/make_figures.py)
+data/
+figures/
+tables/
